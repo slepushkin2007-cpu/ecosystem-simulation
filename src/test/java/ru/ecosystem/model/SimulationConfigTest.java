@@ -56,8 +56,8 @@ class SimulationConfigTest {
         assertThrows(InvalidConfigException.class, () -> 
             SimulationConfig.builder()
                 .width(5)
-                .height(5) // всего 25 клеток
-                .initialGrassCells(30) // больше, чем клеток
+                .height(5)
+                .initialGrassCells(30)
                 .build()
         );
     }

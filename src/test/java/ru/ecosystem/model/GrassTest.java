@@ -19,7 +19,7 @@ class GrassTest {
     void testGrowCappedAtMax() {
         Grass grass = new Grass(new Position(0, 0), 4);
         int grown = grass.grow(3, 5);
-        assertEquals(1, grown); // выросла только на 1, так как максимум 5
+        assertEquals(1, grown);
         assertEquals(5, grass.level());
     }
 

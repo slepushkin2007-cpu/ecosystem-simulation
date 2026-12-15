@@ -27,6 +27,10 @@ public class Simulation {
     public Grid grid() { return grid; }
     public SimulationConfig config() { return config; }
 
+    public void restoreTick(int tick) {
+        this.tick = tick;
+    }
+
     private void placeInitial() {
         int placedGrass = 0, guard = 0;
         while (placedGrass < config.initialGrassCells() && guard++ < 100_000) {
@@ -133,7 +137,7 @@ public class Simulation {
         for (Animal a : survivors) {
             if (a instanceof Herbivore h && h.energy() >= config.herbivoreBreedEnergy()) {
                 Herbivore child = h.child(a.position());
-                h.addEnergy(-config.herbivoreMetabolism()); // цена размножения
+                h.addEnergy(-config.herbivoreMetabolism());
                 newborns.add(child);
                 events.add(new BirthEvent(tick, "H", a.position(), a.position()));
             } else if (a instanceof Predator p && p.energy() >= config.predatorBreedEnergy()) {

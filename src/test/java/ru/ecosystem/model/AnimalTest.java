@@ -29,17 +29,17 @@ class AnimalTest {
         Herbivore h = new Herbivore(new Position(1, 1), 5, 29);
         assertTrue(h.isAlive(30));
         
-        h.incrementAge(); // возраст 30
+        h.incrementAge();
         assertTrue(h.isAlive(30));
         
-        h.incrementAge(); // возраст 31
-        assertFalse(h.isAlive(30)); // умер от старости
+        h.incrementAge();
+        assertFalse(h.isAlive(30));
     }
 
     @Test
     void testDeathFromStarvation() {
         Herbivore h = new Herbivore(new Position(1, 1), 1, 0);
         h.consumeEnergy(2);
-        assertFalse(h.isAlive(100)); // энергия 0, умер от голода
+        assertFalse(h.isAlive(100));
     }
 }

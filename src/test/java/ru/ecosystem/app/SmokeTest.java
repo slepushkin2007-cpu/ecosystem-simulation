@@ -8,7 +8,7 @@ import java.io.PrintStream;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SmokeTest {
-    
+
     @Test
     void testMainRunsWithoutErrors() throws Exception {
         PrintStream originalOut = System.out;
